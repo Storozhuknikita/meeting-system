@@ -1,0 +1,41 @@
+# ============================================================
+# .htaccess — Защита файлов Meeting Bot
+# ============================================================
+
+# Запрещаем доступ к конфигу и аудио напрямую
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "transcribe.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "analyze.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "save_meeting.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "notify.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Запрещаем листинг директорий
+Options -Indexes
+
+# Защищаем папку audio
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^audio/.*$ - [F,L]
+</IfModule>
+
+# Только bot.php открыт для внешнего мира (Telegram webhook)
+# web/*.php открыты для пользователей
